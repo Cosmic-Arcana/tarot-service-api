@@ -14,7 +14,6 @@ import {
   ParseUUIDPipe,
   Post,
   Res,
-  UseGuards,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import type { Response } from 'express';
@@ -30,7 +29,7 @@ import {
   isValidIdempotencyKey,
 } from './idempotency-key';
 import { toSpreadDetailsV1 } from './spread-details.mapper';
-import { InternalTokenGuard } from './internal-token.guard';
+import { CurrentUser, RequireScopes, SpreadScope } from '@cosmic-arcana/sdk';
 
 /** 503 when it could not be reached, 504 when it took too long, 502 when it answered badly. */
 const generatorOutage = ({ reason, message }: SpreadGeneratorUnavailableError): Error => {
@@ -42,7 +41,6 @@ const generatorOutage = ({ reason, message }: SpreadGeneratorUnavailableError): 
     : new BadGatewayException(message);
 };
 
-@UseGuards(InternalTokenGuard)
 @Controller('spreads')
 export class SpreadsController {
   constructor(
@@ -50,8 +48,10 @@ export class SpreadsController {
     private readonly queryBus: QueryBus,
   ) {}
 
+  @RequireScopes([SpreadScope.CREATE])
   @Post()
   async create(
+    @CurrentUser() userId: string,
     @Body() body: CreateSpreadDto,
     @Headers(IDEMPOTENCY_KEY_HEADER) idempotencyKey: string | undefined,
     @Res({ passthrough: true }) response: Response,
@@ -64,7 +64,7 @@ export class SpreadsController {
 
     try {
       const { spread, replayed } = await this.commandBus.execute(
-        new CreateSpreadCommand(body.userId, body.question, idempotencyKey),
+        new CreateSpreadCommand(userId, body.question, idempotencyKey),
       );
       response.status(replayed ? HttpStatus.OK : HttpStatus.CREATED);
       response.setHeader(IDEMPOTENCY_REPLAYED_HEADER, String(replayed));
@@ -81,6 +81,7 @@ export class SpreadsController {
   }
 
   // TODO(auth): internal re-query endpoint for projections; restrict to service callers.
+  @RequireScopes([SpreadScope.READ])
   @Get(':spreadId')
   async findOne(
     @Param('spreadId', new ParseUUIDPipe()) spreadId: string,
