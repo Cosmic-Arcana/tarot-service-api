@@ -13,6 +13,7 @@ export interface GeneratedSpread {
  * question and the day, so a retry replays the same cards instead of drawing new ones.
  */
 export interface GenerateSpreadRequest {
+  accessToken: string;
   question: string;
   userId: string;
   askedAt: string;
