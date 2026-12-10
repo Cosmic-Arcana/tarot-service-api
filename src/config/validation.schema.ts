@@ -7,9 +7,11 @@ export const validationSchema = Joi.object({
   ISSUER_URL: Joi.string()
     .uri({ scheme: ['http', 'https'] })
     .required(),
-  AUTH_AUDIENCES: Joi.string().required(),
+  AUTH_AUDIENCES: Joi.string().uri({ scheme: ['http', 'https'] }).required(),
 
   HTTP_PORT: Joi.number().port().default(3004),
+  TAROT_RPC_HOST: Joi.string().hostname().allow('0.0.0.0').default('0.0.0.0'),
+  TAROT_RPC_PORT: Joi.number().port().default(4004),
 
   DATABASE_URL: Joi.string()
     .uri({ scheme: ['postgres', 'postgresql'] })
@@ -19,7 +21,7 @@ export const validationSchema = Joi.object({
   SPREAD_GENERATOR: Joi.string().valid('stub', 'ai-service').default('stub'),
   AI_SERVICE_TCP_HOST: Joi.string().hostname().default('127.0.0.1'),
   AI_SERVICE_TCP_PORT: Joi.number().port().default(4001),
-  AI_SERVICE_TIMEOUT_MS: Joi.number().integer().min(100).default(20_000),
+  AI_SERVICE_TIMEOUT_MS: Joi.number().integer().min(1_000).default(65_000),
 
   REDIS_HOST: Joi.string().hostname().default('127.0.0.1'),
   REDIS_PORT: Joi.number().port().default(6379),
