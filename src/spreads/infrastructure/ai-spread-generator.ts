@@ -1,61 +1,33 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
-import { randomUUID } from 'node:crypto';
-import { firstValueFrom, timeout } from 'rxjs';
+import { catchError, firstValueFrom, throwError, timeout } from 'rxjs';
+import {
+  authenticatedRpcEnvelope,
+  attachCorrelationMetadata,
+  toRpcCallError,
+  RpcCallError,
+} from '@cosmic-arcana/sdk';
+import {
+  AI_MESSAGE_PATTERNS,
+  type DrawTarotCardsResponseV1,
+  type InterpretTarotReadingResponseV1,
+} from '@cosmic-arcana/contracts';
 import { getCorrelationId } from '../../common/correlation/correlation.storage';
-import { elapsedMs } from '../../common/logging/elapsed-ms';
 import type {
   GeneratedSpread,
   GenerateSpreadRequest,
   SpreadGeneratorPort,
 } from '../application/ports/spread-generator.port';
-import type { SpreadCard } from '../domain/spread';
-import {
-  SpreadGeneratorUnavailableError,
-  type GeneratorFailure,
-} from '../domain/spread-generator-unavailable.error';
 
 export const AI_SERVICE_CLIENT = Symbol('AI_SERVICE_CLIENT');
 
 /** Message patterns owned by ai-service-api. */
-const DRAW_CARDS = 'ai.tarot.draw';
-const INTERPRET_READING = 'ai.reading.interpret';
-
-// Node errors that mean the other side could not be reached at all.
-const UNREACHABLE_CODES = new Set([
-  'ENOTFOUND',
-  'ECONNREFUSED',
-  'ECONNRESET',
-  'EHOSTUNREACH',
-  'EAI_AGAIN',
-]);
-
-const classify = (error: unknown): GeneratorFailure => {
-  const { name, code } = error as { name?: string; code?: string };
-  if (name === 'TimeoutError') {
-    return 'timeout';
-  }
-  return code && UNREACHABLE_CODES.has(code) ? 'unreachable' : 'refused';
-};
+const DRAW_CARDS = AI_MESSAGE_PATTERNS.drawCards;
+const INTERPRET_READING = AI_MESSAGE_PATTERNS.interpretReading;
 
 /** The only spread the product offers today. */
 const SPREAD_ID = 'three-card';
-
-interface DrawnCard extends SpreadCard {
-  positionLabel: string;
-  cardName: string;
-  keywords: readonly string[];
-  meaning: string;
-}
-
-interface DrawResult {
-  cards: DrawnCard[];
-}
-
-interface InterpretationResult {
-  interpretation: string;
-  fictional: true;
-}
+const DRAW_TIMEOUT_MS = 5_000;
 
 /**
  * Real generation: ai-service-api draws the cards and writes the reading. Two calls rather than one
@@ -64,66 +36,84 @@ interface InterpretationResult {
  */
 @Injectable()
 export class AiSpreadGenerator implements SpreadGeneratorPort {
-  private readonly logger = new Logger(AiSpreadGenerator.name);
-
   constructor(
     @Inject(AI_SERVICE_CLIENT) private readonly client: ClientProxy,
     private readonly timeoutMs: number,
   ) {}
 
-  async generate({ question, userId, askedAt }: GenerateSpreadRequest): Promise<GeneratedSpread> {
-    const startedAt = process.hrtime.bigint();
-
-    try {
-      const draw = await this.send<DrawResult>(DRAW_CARDS, {
+  async generate({
+    accessToken,
+    question,
+    userId,
+    askedAt,
+  }: GenerateSpreadRequest): Promise<GeneratedSpread> {
+    const draw = await this.send<DrawTarotCardsResponseV1>(
+      DRAW_CARDS,
+      {
         userId,
         question,
         spreadId: SPREAD_ID,
         askedAt,
-      });
-      const reading = await this.send<InterpretationResult>(INTERPRET_READING, {
+      },
+      accessToken,
+      DRAW_TIMEOUT_MS,
+    );
+    const reading = await this.send<InterpretTarotReadingResponseV1>(
+      INTERPRET_READING,
+      {
         question,
         cards: draw.cards,
         cosmic: null,
-      });
+      },
+      accessToken,
+    );
 
-      this.logger.log('outbound call completed', {
-        messagePattern: `${DRAW_CARDS}+${INTERPRET_READING}`,
-        durationMs: elapsedMs(startedAt),
-        outcome: 'success',
-      });
-
-      return {
-        cards: draw.cards.map(({ positionKey, cardId, reversed }) => ({
-          positionKey,
-          cardId,
-          reversed,
-        })),
-        prediction: reading.interpretation,
-      };
-    } catch (error) {
-      const { name, message } = error as Error;
-      this.logger.warn('outbound call failed', {
-        messagePattern: `${DRAW_CARDS}+${INTERPRET_READING}`,
-        durationMs: elapsedMs(startedAt),
-        outcome: 'error',
-        errorName: name,
-        errorMessage: message,
-      });
-      throw new SpreadGeneratorUnavailableError(classify(error));
-    }
+    return {
+      cards: draw.cards.map(({ positionKey, cardId, reversed }) => ({
+        positionKey,
+        cardId,
+        reversed,
+      })),
+      prediction: reading.interpretation,
+    };
   }
 
-  private send<T>(pattern: string, data: unknown): Promise<T> {
-    // The transport carries no headers, so the correlation id travels inside the message.
-    const envelope = {
-      meta: {
-        correlationId: getCorrelationId() ?? randomUUID(),
+  private async send<T>(
+    pattern: string,
+    data: unknown,
+    accessToken: string,
+    timeoutMs = this.timeoutMs,
+  ): Promise<T> {
+    for (let attempt = 0; ; attempt += 1) {
+      const envelope = authenticatedRpcEnvelope(data, accessToken, {
         issuedAt: new Date().toISOString(),
         origin: 'tarot-service-api',
-      },
-      data,
-    };
-    return firstValueFrom(this.client.send<T>(pattern, envelope).pipe(timeout(this.timeoutMs)));
+      });
+      try {
+        return await firstValueFrom(
+          this.client.send<T>(pattern, envelope).pipe(
+            timeout(timeoutMs),
+            catchError((error: unknown) =>
+              throwError(() => toRpcCallError(error, getCorrelationId() ?? undefined)),
+            ),
+          ),
+        );
+      } catch (error) {
+        if (attempt >= 2 || !isPreDispatchConnectionFailure(error)) throw error;
+        this.client.close();
+        await new Promise((resolve) => setTimeout(resolve, 100 * 2 ** attempt));
+      }
+    }
   }
 }
+
+const isPreDispatchConnectionFailure = (error: unknown): boolean => {
+  if (error instanceof RpcCallError) error = error.originalError;
+  if (!error || typeof error !== 'object') return false;
+  const record = error as { code?: unknown; message?: unknown };
+  return (
+    ['ECONNREFUSED', 'EHOSTUNREACH', 'ENETUNREACH', 'ENOTFOUND'].includes(String(record.code)) ||
+    (typeof record.message === 'string' &&
+      /ECONNREFUSED|EHOSTUNREACH|ENETUNREACH|ENOTFOUND/.test(record.message))
+  );
+};
