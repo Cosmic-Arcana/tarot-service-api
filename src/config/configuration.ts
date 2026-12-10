@@ -19,6 +19,7 @@ export interface AppConfig {
   nodeEnv: string;
   logLevel: string;
   http: { port: number };
+  rpc: { host: string; port: number };
   database: { url: string; runMigrations: boolean };
   redis: { host: string; port: number };
   aiService: AiServiceConfig;
@@ -30,6 +31,10 @@ export const configuration = (): AppConfig => ({
   nodeEnv: process.env.NODE_ENV as string,
   logLevel: process.env.LOG_LEVEL as string,
   http: { port: Number(process.env.HTTP_PORT) },
+  rpc: {
+    host: process.env.TAROT_RPC_HOST as string,
+    port: Number(process.env.TAROT_RPC_PORT),
+  },
   database: {
     url: process.env.DATABASE_URL as string,
     runMigrations: process.env.DATABASE_RUN_MIGRATIONS === 'true',

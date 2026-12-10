@@ -9,8 +9,8 @@ import {
   SPREAD_CREATED_EVENT,
   SPREAD_CREATED_QUEUE,
 } from '@cosmic-arcana/sdk';
-import { CreateSpreadCommand } from '../src/spreads/application/commands/create-spread.command';
-import { OutboxRelay } from '../src/outbox/outbox-relay.service';
+import { CreateSpreadCommand } from '@/spreads/application/commands/create-spread.command';
+import { OutboxRelay } from '@/outbox/outbox-relay.service';
 import { createTestApp, resetDatabase } from './support/test-app';
 
 describe('Feature: relay the outbox to the broker', () => {

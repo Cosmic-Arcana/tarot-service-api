@@ -1,16 +1,13 @@
-import { MiddlewareConsumer, Module, NestModule, ValidationPipe } from '@nestjs/common';
-import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { Module, ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { CqrsModule } from '@nestjs/cqrs';
 import { BullModule } from '@nestjs/bullmq';
 import { configuration, type AppConfig } from './config/configuration';
 import { validationSchema } from './config/validation.schema';
-import { CorrelationMiddleware } from './common/correlation/correlation.middleware';
-import { LoggingInterceptor } from './common/logging/logging.interceptor';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
-import { OutboxModule } from './outbox/outbox.module';
 import { SpreadsModule } from './spreads/spreads.module';
+import { AUTH_GUARDS, AuthModule, RPC_CONTEXT_INTERCEPTORS } from '@cosmic-arcana/sdk';
 
 @Module({
   imports: [
@@ -19,9 +16,13 @@ import { SpreadsModule } from './spreads/spreads.module';
       cache: true,
       load: [configuration],
       validationSchema,
-      validationOptions: { abortEarly: false, allowUnknown: true },
+      validationOptions: { libraryOptions: { abortEarly: false, allowUnknown: true } },
     }),
-    CqrsModule.forRoot(),
+    // Must stay after ConfigModule.forRoot: it loads .env, which is read while this array is evaluated.
+    AuthModule.forRoot({
+      issuer: process.env.ISSUER_URL!,
+      audiences: [process.env.AUTH_AUDIENCES!],
+    }),
     DatabaseModule,
     BullModule.forRootAsync({
       inject: [ConfigService],
@@ -29,20 +30,20 @@ import { SpreadsModule } from './spreads/spreads.module';
         connection: config.getOrThrow<AppConfig['redis']>('redis'),
       }),
     }),
-    OutboxModule,
     SpreadsModule,
     HealthModule,
   ],
   providers: [
-    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
     {
       provide: APP_PIPE,
-      useValue: new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }),
+      useValue: new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
     },
+    ...AUTH_GUARDS,
+    ...RPC_CONTEXT_INTERCEPTORS,
   ],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(CorrelationMiddleware).forRoutes('{*splat}');
-  }
-}
+export class AppModule {}

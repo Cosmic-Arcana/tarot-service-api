@@ -3,9 +3,9 @@ import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import type { App } from 'supertest/types';
 import { DataSource } from 'typeorm';
-import { SPREAD_GENERATOR } from '../src/spreads/application/ports/spread-generator.port';
-import type { SpreadGeneratorPort } from '../src/spreads/application/ports/spread-generator.port';
-import { SpreadGeneratorUnavailableError } from '../src/spreads/domain/spread-generator-unavailable.error';
+import { SPREAD_GENERATOR } from '@/spreads/application/ports/spread-generator.port';
+import type { SpreadGeneratorPort } from '@/spreads/application/ports/spread-generator.port';
+import { SpreadGeneratorUnavailableError } from '@/spreads/domain/spread-generator-unavailable.error';
 import { countRows, createTestApp, resetDatabase } from './support/test-app';
 
 describe('Feature: a spread generator outage is reported as one, not as a bug', () => {

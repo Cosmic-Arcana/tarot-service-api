@@ -1,7 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import { Test, type TestingModuleBuilder } from '@nestjs/testing';
 import { DataSource } from 'typeorm';
-import { AppModule } from '../../src/app.module';
+import { AppModule } from '@/app.module';
 
 export const createTestApp = async (
   configure: (builder: TestingModuleBuilder) => TestingModuleBuilder = (builder) => builder,
