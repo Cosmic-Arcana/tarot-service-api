@@ -12,17 +12,6 @@ import {
 import { SPREAD_REPOSITORY, type SpreadRepositoryPort } from '../ports/spread-repository.port';
 import { CreateTarotReadingCommand } from './create-tarot-reading.command';
 
-
-
-
-
-
-
-
-
-
-
-
 @Injectable()
 export class CreateTarotReadingCommandHandler {
   constructor(

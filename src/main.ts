@@ -37,7 +37,6 @@ async function bootstrap(): Promise<void> {
     rpcPort: rpc.port,
     nodeEnv: config.getOrThrow<string>('nodeEnv'),
   });
-
 }
 
 void bootstrap();

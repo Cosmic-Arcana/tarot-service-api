@@ -6,12 +6,9 @@ import { randomUUID } from 'node:crypto';
 import type { Queue } from 'bullmq';
 import { DataSource } from 'typeorm';
 import { SPREAD_CREATED_EVENT, SPREAD_CREATED_QUEUE } from '@cosmic-arcana/sdk';
-import {
-  getCorrelationId,
-  runWithCorrelationId,
-} from '../src/common/correlation/correlation.storage';
-import { CreateSpreadCommand } from '../src/spreads/application/commands/create-spread.command';
-import { OutboxRelay } from '../src/outbox/outbox-relay.service';
+import { getCorrelationId, runWithCorrelationId } from '@/common/correlation/correlation.storage';
+import { CreateSpreadCommand } from '@/spreads/application/commands/create-spread.command';
+import { OutboxRelay } from '@/outbox/outbox-relay.service';
 import { createTestApp, resetDatabase } from './support/test-app';
 
 describe('Feature: the relay hands a batch to the broker in one call', () => {

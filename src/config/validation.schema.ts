@@ -7,7 +7,9 @@ export const validationSchema = Joi.object({
   ISSUER_URL: Joi.string()
     .uri({ scheme: ['http', 'https'] })
     .required(),
-  AUTH_AUDIENCES: Joi.string().uri({ scheme: ['http', 'https'] }).required(),
+  AUTH_AUDIENCES: Joi.string()
+    .uri({ scheme: ['http', 'https'] })
+    .required(),
 
   HTTP_PORT: Joi.number().port().default(3004),
   TAROT_RPC_HOST: Joi.string().hostname().allow('0.0.0.0').default('0.0.0.0'),

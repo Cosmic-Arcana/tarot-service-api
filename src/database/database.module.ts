@@ -18,10 +18,7 @@ import { ScopeIdempotencyToUser1790092013000 } from './migrations/1790092013000-
           type: 'postgres',
           url: database.url,
           entities: [SpreadEntity, SpreadCardEntity, OutboxEntity],
-          migrations: [
-            CreateSpreadAndOutbox1790092012000,
-            ScopeIdempotencyToUser1790092013000,
-          ],
+          migrations: [CreateSpreadAndOutbox1790092012000, ScopeIdempotencyToUser1790092013000],
           migrationsRun: database.runMigrations,
           synchronize: false,
           // TypeORM's logger writes to the console, which bypasses the structured logger.

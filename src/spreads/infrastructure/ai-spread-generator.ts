@@ -1,12 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { catchError, firstValueFrom, throwError, timeout } from 'rxjs';
-import {
-  authenticatedRpcEnvelope,
-  attachCorrelationMetadata,
-  toRpcCallError,
-  RpcCallError,
-} from '@cosmic-arcana/sdk';
+import { authenticatedRpcEnvelope, toRpcCallError, RpcCallError } from '@cosmic-arcana/sdk';
 import {
   AI_MESSAGE_PATTERNS,
   type DrawTarotCardsResponseV1,

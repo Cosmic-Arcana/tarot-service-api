@@ -10,12 +10,7 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { MessagePattern, Payload, RpcException } from '@nestjs/microservices';
-import {
-  CurrentUser,
-  CurrentAccessToken,
-  RequireScopes,
-  SpreadScope,
-} from '@cosmic-arcana/sdk';
+import { CurrentUser, CurrentAccessToken, RequireScopes, SpreadScope } from '@cosmic-arcana/sdk';
 import {
   TAROT_MESSAGE_PATTERNS,
   type CreateTarotReadingRequestV1,
@@ -123,11 +118,10 @@ export class TarotReadingsController {
     if (typeof body !== 'object' || body === null || !('question' in body)) {
       throw new BadRequestException('question is required');
     }
-    const question = (body as { question: unknown }).question;
+    const question = body.question;
     if (typeof question !== 'string' || question.trim().length === 0 || question.length > 1_000) {
       throw new BadRequestException('question must contain 1-1000 characters');
     }
     return { question: question.trim() };
   }
-
 }

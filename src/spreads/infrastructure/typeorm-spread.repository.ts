@@ -25,9 +25,9 @@ export class TypeOrmSpreadRepository implements SpreadRepositoryPort {
       createdAt: spread.createdAt,
     });
     if (spread.cards.length > 0) {
-      await this.dataSource.getRepository(SpreadCardEntity).save(
-        spread.cards.map((card, ordinal) => ({ spreadId: spread.id, ordinal, ...card })),
-      );
+      await this.dataSource
+        .getRepository(SpreadCardEntity)
+        .save(spread.cards.map((card, ordinal) => ({ spreadId: spread.id, ordinal, ...card })));
     }
   }
 
