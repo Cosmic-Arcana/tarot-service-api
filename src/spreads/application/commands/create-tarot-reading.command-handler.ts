@@ -1,16 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import type { Spread } from '../../domain/spread';
-import { ReadingGenerationUnavailableError } from '../../domain/reading-generation-unavailable.error';
-import { LiveSpreadsHub } from '../../infrastructure/live-spreads.hub';
-import { SpreadCreatedPublisher } from '../../infrastructure/spread-created.publisher';
+import type { Spread } from '../../domain/spread.js';
+import { ReadingGenerationUnavailableError } from '../../domain/reading-generation-unavailable.error.js';
+import { LiveSpreadsHub } from '../../infrastructure/live-spreads.hub.js';
+import { SpreadCreatedPublisher } from '../../infrastructure/spread-created.publisher.js';
 import {
   SPREAD_GENERATOR,
   type GeneratedSpread,
   type SpreadGeneratorPort,
-} from '../ports/spread-generator.port';
-import { SPREAD_REPOSITORY, type SpreadRepositoryPort } from '../ports/spread-repository.port';
-import { CreateTarotReadingCommand } from './create-tarot-reading.command';
+} from '../ports/spread-generator.port.js';
+import { SPREAD_REPOSITORY, type SpreadRepositoryPort } from '../ports/spread-repository.port.js';
+import { CreateTarotReadingCommand } from './create-tarot-reading.command.js';
 
 @Injectable()
 export class CreateTarotReadingCommandHandler {

@@ -3,9 +3,9 @@ import { Injectable } from '@nestjs/common';
 import { SPREAD_CREATED_EVENT, SPREAD_CREATED_QUEUE } from '@cosmic-arcana/contracts';
 import type { Queue } from 'bullmq';
 import { randomUUID } from 'node:crypto';
-import { getCorrelationId } from '../../common/correlation/correlation.storage';
-import type { Spread } from '../domain/spread';
-import { spreadCreatedMessage } from '../application/spread-created.message';
+import { getCorrelationId } from '../../common/correlation/correlation.storage.js';
+import type { Spread } from '../domain/spread.js';
+import { spreadCreatedMessage } from '../application/spread-created.message.js';
 
 @Injectable()
 export class SpreadCreatedPublisher {

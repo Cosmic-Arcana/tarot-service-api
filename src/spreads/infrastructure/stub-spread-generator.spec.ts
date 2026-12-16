@@ -1,7 +1,7 @@
 const USER = '9d2f1a44-5c6e-4b7a-8c9d-0e1f2a3b4c5d';
 const ASKED_AT = '2026-09-30T00:00:00.000Z';
 
-import { StubSpreadGenerator } from './stub-spread-generator';
+import { StubSpreadGenerator } from './stub-spread-generator.js';
 
 describe('StubSpreadGenerator', () => {
   const generator = new StubSpreadGenerator();

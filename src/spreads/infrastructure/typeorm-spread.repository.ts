@@ -2,10 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, type FindOptionsWhere } from 'typeorm';
-import type { SpreadRepositoryPort } from '../application/ports/spread-repository.port';
-import type { Spread } from '../domain/spread';
-import { SpreadCardEntity } from './spread-card.entity';
-import { SpreadEntity } from './spread.entity';
+import type { SpreadRepositoryPort } from '../application/ports/spread-repository.port.js';
+import type { Spread } from '../domain/spread.js';
+import { SpreadCardEntity } from './spread-card.entity.js';
+import { SpreadEntity } from './spread.entity.js';
 
 @Injectable()
 export class TypeOrmSpreadRepository implements SpreadRepositoryPort {

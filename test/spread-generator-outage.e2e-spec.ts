@@ -1,12 +1,13 @@
+import { jest } from '@jest/globals';
 import type { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import type { App } from 'supertest/types';
 import { DataSource } from 'typeorm';
-import { SPREAD_GENERATOR } from '@/spreads/application/ports/spread-generator.port';
-import type { SpreadGeneratorPort } from '@/spreads/application/ports/spread-generator.port';
-import { SpreadGeneratorUnavailableError } from '@/spreads/domain/spread-generator-unavailable.error';
-import { countRows, createTestApp, resetDatabase } from './support/test-app';
+import { SPREAD_GENERATOR } from '@/spreads/application/ports/spread-generator.port.js';
+import type { SpreadGeneratorPort } from '@/spreads/application/ports/spread-generator.port.js';
+import { SpreadGeneratorUnavailableError } from '@/spreads/domain/spread-generator-unavailable.error.js';
+import { countRows, createTestApp, resetDatabase } from './support/test-app.js';
 
 describe('Feature: a spread generator outage is reported as one, not as a bug', () => {
   let app: INestApplication;

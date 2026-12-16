@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import type { INestApplication } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { randomUUID } from 'node:crypto';
@@ -7,9 +8,9 @@ import { CreateSpreadCommand } from '@/spreads/application/commands/create-sprea
 import {
   SPREAD_GENERATOR,
   type SpreadGeneratorPort,
-} from '@/spreads/application/ports/spread-generator.port';
+} from '@/spreads/application/ports/spread-generator.port.js';
 import { IdempotencyKeyConflictError } from '@/spreads/domain/idempotency-key-conflict.error';
-import { countRows, createTestApp, resetDatabase } from './support/test-app';
+import { countRows, createTestApp, resetDatabase } from './support/test-app.js';
 
 describe('Feature: create a spread', () => {
   let app: INestApplication;

@@ -19,13 +19,13 @@ import {
   type GetTarotReadingRequestV1,
   type SpreadDetailsV1,
 } from '@cosmic-arcana/contracts';
-import { CreateTarotReadingCommandHandler } from '../application/commands/create-tarot-reading.command-handler';
-import { CreateTarotReadingCommand } from '../application/commands/create-tarot-reading.command';
-import { GetTarotReadingQueryHandler } from '../application/queries/get-tarot-reading.query-handler';
-import { GetTarotReadingQuery } from '../application/queries/get-tarot-reading.query';
-import { CreateSpreadDto } from '../http/create-spread.dto';
-import { toSpreadDetailsV1 } from '../http/spread-details.mapper';
-import { ReadingGenerationUnavailableError } from '../domain/reading-generation-unavailable.error';
+import { CreateTarotReadingCommandHandler } from '../application/commands/create-tarot-reading.command-handler.js';
+import { CreateTarotReadingCommand } from '../application/commands/create-tarot-reading.command.js';
+import { GetTarotReadingQueryHandler } from '../application/queries/get-tarot-reading.query-handler.js';
+import { GetTarotReadingQuery } from '../application/queries/get-tarot-reading.query.js';
+import { CreateSpreadDto } from '../http/create-spread.dto.js';
+import { toSpreadDetailsV1 } from '../http/spread-details.mapper.js';
+import { ReadingGenerationUnavailableError } from '../domain/reading-generation-unavailable.error.js';
 
 @Controller('spreads')
 export class TarotReadingsController {

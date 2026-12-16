@@ -1,5 +1,5 @@
 import type { SpreadDetailsV1 } from '@cosmic-arcana/sdk';
-import type { Spread } from '../domain/spread';
+import type { Spread } from '../domain/spread.js';
 
 export const toSpreadDetailsV1 = (spread: Spread): SpreadDetailsV1 => ({
   spreadId: spread.id,

@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { Spread } from '../../domain/spread';
-import { SPREAD_REPOSITORY, type SpreadRepositoryPort } from '../ports/spread-repository.port';
-import { GetTarotReadingQuery } from './get-tarot-reading.query';
+import type { Spread } from '../../domain/spread.js';
+import { SPREAD_REPOSITORY, type SpreadRepositoryPort } from '../ports/spread-repository.port.js';
+import { GetTarotReadingQuery } from './get-tarot-reading.query.js';
 
 @Injectable()
 export class GetTarotReadingQueryHandler {

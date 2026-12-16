@@ -5,10 +5,10 @@ import { InjectDataSource } from '@nestjs/typeorm';
 import type { Queue } from 'bullmq';
 import { DataSource, In } from 'typeorm';
 import { SPREAD_CREATED_EVENT, SPREAD_CREATED_QUEUE, type EventEnvelope } from '@cosmic-arcana/sdk';
-import type { AppConfig, OutboxConfig } from '../config/configuration';
-import { runWithCorrelationId } from '../common/correlation/correlation.storage';
-import { elapsedMs } from '../common/logging/elapsed-ms';
-import { OutboxEntity } from './outbox.entity';
+import type { AppConfig, OutboxConfig } from '../config/configuration.js';
+import { runWithCorrelationId } from '../common/correlation/correlation.storage.js';
+import { elapsedMs } from '../common/logging/elapsed-ms.js';
+import { OutboxEntity } from './outbox.entity.js';
 
 /** Completed jobs stay long enough for BullMQ's jobId check to absorb a relay re-publish. */
 const COMPLETED_JOB_RETENTION_S = 24 * 60 * 60;

@@ -2,11 +2,11 @@ import { Module, ValidationPipe } from '@nestjs/common';
 import { APP_PIPE } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { BullModule } from '@nestjs/bullmq';
-import { configuration, type AppConfig } from './config/configuration';
-import { validationSchema } from './config/validation.schema';
-import { DatabaseModule } from './database/database.module';
-import { HealthModule } from './health/health.module';
-import { SpreadsModule } from './spreads/spreads.module';
+import { configuration, type AppConfig } from './config/configuration.js';
+import { validationSchema } from './config/validation.schema.js';
+import { DatabaseModule } from './database/database.module.js';
+import { HealthModule } from './health/health.module.js';
+import { SpreadsModule } from './spreads/spreads.module.js';
 import { AUTH_GUARDS, AuthModule, RPC_CONTEXT_INTERCEPTORS } from '@cosmic-arcana/sdk';
 
 @Module({

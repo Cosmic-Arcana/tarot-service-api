@@ -1,5 +1,5 @@
 import { Column, Entity, OneToMany, PrimaryColumn } from 'typeorm';
-import { SpreadCardEntity } from './spread-card.entity';
+import { SpreadCardEntity } from './spread-card.entity.js';
 
 @Entity({ name: 'spread' })
 export class SpreadEntity {

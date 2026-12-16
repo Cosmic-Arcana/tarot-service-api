@@ -1,5 +1,5 @@
 import type { EventEnvelope, SpreadCreatedV1 } from '@cosmic-arcana/contracts';
-import type { Spread } from '../domain/spread';
+import type { Spread } from '../domain/spread.js';
 
 export const spreadCreatedMessage = (
   spread: Spread,

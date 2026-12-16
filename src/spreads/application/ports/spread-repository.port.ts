@@ -1,4 +1,4 @@
-import type { Spread } from '../../domain/spread';
+import type { Spread } from '../../domain/spread.js';
 
 export const SPREAD_REPOSITORY = Symbol('SPREAD_REPOSITORY');
 

@@ -1,6 +1,6 @@
 import { Inject, Injectable, OnApplicationShutdown } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
-import { AI_SERVICE_CLIENT } from './ai-spread-generator';
+import { AI_SERVICE_CLIENT } from './ai-spread-generator.js';
 
 @Injectable()
 export class AiServiceClientLifecycle implements OnApplicationShutdown {

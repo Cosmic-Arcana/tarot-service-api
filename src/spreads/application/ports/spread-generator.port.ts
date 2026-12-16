@@ -1,4 +1,4 @@
-import type { SpreadCard } from '../../domain/spread';
+import type { SpreadCard } from '../../domain/spread.js';
 
 export const SPREAD_GENERATOR = Symbol('SPREAD_GENERATOR');
 

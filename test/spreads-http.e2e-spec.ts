@@ -4,7 +4,7 @@ import type { SpreadDetailsV1 } from '@cosmic-arcana/sdk';
 import request from 'supertest';
 import type { App } from 'supertest/types';
 import { DataSource } from 'typeorm';
-import { createTestApp, resetDatabase } from './support/test-app';
+import { createTestApp, resetDatabase } from './support/test-app.js';
 
 describe('Feature: the spreads HTTP api', () => {
   let app: INestApplication;
