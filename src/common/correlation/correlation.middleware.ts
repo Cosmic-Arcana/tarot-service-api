@@ -1,8 +1,8 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
-import { CORRELATION_ID_HEADER, isValidCorrelationId } from './correlation.constants';
-import { runWithCorrelationId } from './correlation.storage';
+import { CORRELATION_ID_HEADER, isValidCorrelationId } from './correlation.constants.js';
+import { runWithCorrelationId } from './correlation.storage.js';
 
 @Injectable()
 export class CorrelationMiddleware implements NestMiddleware {

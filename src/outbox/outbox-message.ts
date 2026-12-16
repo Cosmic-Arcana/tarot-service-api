@@ -1,5 +1,5 @@
 import type { EntityManager } from 'typeorm';
-import { OutboxEntity } from './outbox.entity';
+import { OutboxEntity } from './outbox.entity.js';
 
 export interface OutboxMessage {
   id: string;

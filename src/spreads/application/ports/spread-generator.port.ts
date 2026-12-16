@@ -1,4 +1,4 @@
-import type { SpreadCard } from '../../domain/spread';
+import type { SpreadCard } from '../../domain/spread.js';
 
 export const SPREAD_GENERATOR = Symbol('SPREAD_GENERATOR');
 
@@ -13,6 +13,7 @@ export interface GeneratedSpread {
  * question and the day, so a retry replays the same cards instead of drawing new ones.
  */
 export interface GenerateSpreadRequest {
+  accessToken: string;
   question: string;
   userId: string;
   askedAt: string;

@@ -1,6 +1,6 @@
 import { PostgreSqlContainer } from '@testcontainers/postgresql';
 import { RedisContainer } from '@testcontainers/redis';
-import { registry } from './containers';
+import { registry } from './containers.js';
 
 /** Runs once for the whole e2e suite; workers inherit the env vars set here. */
 export default async function globalSetup(): Promise<void> {

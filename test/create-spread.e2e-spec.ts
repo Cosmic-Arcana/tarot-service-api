@@ -1,15 +1,16 @@
+import { jest } from '@jest/globals';
 import type { INestApplication } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { randomUUID } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import { parseSpreadCreatedV1, SPREAD_CREATED_EVENT } from '@cosmic-arcana/sdk';
-import { CreateSpreadCommand } from '../src/spreads/application/commands/create-spread.command';
+import { CreateSpreadCommand } from '@/spreads/application/commands/create-spread.command';
 import {
   SPREAD_GENERATOR,
   type SpreadGeneratorPort,
-} from '../src/spreads/application/ports/spread-generator.port';
-import { IdempotencyKeyConflictError } from '../src/spreads/domain/idempotency-key-conflict.error';
-import { countRows, createTestApp, resetDatabase } from './support/test-app';
+} from '@/spreads/application/ports/spread-generator.port.js';
+import { IdempotencyKeyConflictError } from '@/spreads/domain/idempotency-key-conflict.error';
+import { countRows, createTestApp, resetDatabase } from './support/test-app.js';
 
 describe('Feature: create a spread', () => {
   let app: INestApplication;

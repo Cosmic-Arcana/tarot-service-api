@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { Observable, tap } from 'rxjs';
 import type { Request, Response } from 'express';
-import { elapsedMs } from './elapsed-ms';
+import { elapsedMs } from './elapsed-ms.js';
 
 @Injectable()
 export class LoggingInterceptor implements NestInterceptor {

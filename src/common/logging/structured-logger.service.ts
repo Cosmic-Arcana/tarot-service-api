@@ -1,7 +1,7 @@
 import { Injectable, LoggerService, Scope } from '@nestjs/common';
 import type { LogLevel } from '@nestjs/common';
 import { inspect } from 'node:util';
-import { getCorrelationId } from '../correlation/correlation.storage';
+import { getCorrelationId } from '../correlation/correlation.storage.js';
 
 const LEVEL_PRIORITY: Record<LogLevel, number> = {
   fatal: 0,

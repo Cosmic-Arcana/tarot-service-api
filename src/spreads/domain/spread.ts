@@ -8,7 +8,6 @@ export interface Spread {
   id: string;
   userId: string;
   question: string;
-  idempotencyKey: string;
   cards: SpreadCard[];
   prediction: string;
   createdAt: Date;

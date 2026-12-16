@@ -4,7 +4,7 @@ import type {
   GeneratedSpread,
   GenerateSpreadRequest,
   SpreadGeneratorPort,
-} from '../application/ports/spread-generator.port';
+} from '../application/ports/spread-generator.port.js';
 
 const POSITIONS = ['past', 'present', 'future'] as const;
 

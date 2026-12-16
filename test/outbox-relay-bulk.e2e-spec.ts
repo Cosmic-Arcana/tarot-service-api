@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import type { INestApplication } from '@nestjs/common';
 import { Logger } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
@@ -9,10 +10,10 @@ import { SPREAD_CREATED_EVENT, SPREAD_CREATED_QUEUE } from '@cosmic-arcana/sdk';
 import {
   getCorrelationId,
   runWithCorrelationId,
-} from '../src/common/correlation/correlation.storage';
-import { CreateSpreadCommand } from '../src/spreads/application/commands/create-spread.command';
-import { OutboxRelay } from '../src/outbox/outbox-relay.service';
-import { createTestApp, resetDatabase } from './support/test-app';
+} from '@/common/correlation/correlation.storage.js';
+import { CreateSpreadCommand } from '@/spreads/application/commands/create-spread.command';
+import { OutboxRelay } from '@/outbox/outbox-relay.service.js';
+import { createTestApp, resetDatabase } from './support/test-app.js';
 
 describe('Feature: the relay hands a batch to the broker in one call', () => {
   let app: INestApplication;
