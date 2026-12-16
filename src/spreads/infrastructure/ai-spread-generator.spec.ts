@@ -1,5 +1,6 @@
+import { jest } from '@jest/globals';
 import { NEVER, of, throwError } from 'rxjs';
-import { AiSpreadGenerator } from './ai-spread-generator';
+import { AiSpreadGenerator } from './ai-spread-generator.js';
 
 const drawnCard = {
   positionKey: 'past',
@@ -15,6 +16,7 @@ const request = {
   question: 'should i take the job?',
   userId: '9d2f1a44-5c6e-4b7a-8c9d-0e1f2a3b4c5d',
   askedAt: '2026-09-30T00:00:00.000Z',
+  accessToken: 'user-access-token',
 };
 
 const clientReturning = (replies: Record<string, unknown>) => ({

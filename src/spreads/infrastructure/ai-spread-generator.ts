@@ -7,12 +7,12 @@ import {
   type DrawTarotCardsResponseV1,
   type InterpretTarotReadingResponseV1,
 } from '@cosmic-arcana/contracts';
-import { getCorrelationId } from '../../common/correlation/correlation.storage';
+import { getCorrelationId } from '../../common/correlation/correlation.storage.js';
 import type {
   GeneratedSpread,
   GenerateSpreadRequest,
   SpreadGeneratorPort,
-} from '../application/ports/spread-generator.port';
+} from '../application/ports/spread-generator.port.js';
 
 export const AI_SERVICE_CLIENT = Symbol('AI_SERVICE_CLIENT');
 
@@ -51,7 +51,7 @@ export class AiSpreadGenerator implements SpreadGeneratorPort {
         askedAt,
       },
       accessToken,
-      DRAW_TIMEOUT_MS,
+      Math.min(DRAW_TIMEOUT_MS, this.timeoutMs),
     );
     const reading = await this.send<InterpretTarotReadingResponseV1>(
       INTERPRET_READING,
